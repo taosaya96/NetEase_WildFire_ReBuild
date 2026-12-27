@@ -1,5 +1,17 @@
 {
-  "unreleased": [],
+  "unreleased": [
+    {
+      "commit": "37d8e571f339bfef14128be5237c5d49c2ccd79f",
+      "title": {
+        "zh": "苏洛肩甲反射",
+        "en": "Su Luo’s armor reflections"
+      },
+      "body": {
+        "zh": "修正 Portrait.cmd 近景中肩甲、护片和铆钉发白的问题。按原始金属遮罩读取练习场的 HDR 环境贴图，独立预览已实测。缺少原版贴图时会明确提示近似光照。常规 Practice.cmd 保持原样。",
+        "en": "Fixed washed-out shoulder plates and rivets in Portrait.cmd. The standalone preview now uses the original metal masks and the practice arena’s HDR cubemap. Verified in the native client. The preview reports when it uses approximate lighting. Practice.cmd stays unchanged."
+      }
+    }
+  ],
   "releases": [
     {
       "version": "0.1.0",
