@@ -8,6 +8,11 @@ import zipfile
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
 
+if __package__:
+    from .sync_release import sync
+else:
+    from sync_release import sync
+
 ROOT = Path(__file__).resolve().parents[1]
 KIT = ROOT / "WildFire.RestoreKit"
 DATA = KIT / "data"
@@ -123,4 +128,5 @@ if __name__ == "__main__":
     verify_sources(parser.parse_args().with_kit)
     verify_data()
     verify_pages()
+    sync()
     print("CHECKOUT OK (static validation only)")

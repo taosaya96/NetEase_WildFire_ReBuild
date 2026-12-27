@@ -2,6 +2,12 @@
 
 # WildFire Rebuild · Local client project
 
+<!-- release:start -->
+**Current version `v0.1.0` · Local preview · 2026-12-27**　·　**[Changelog](CHANGELOG.en.md)**　·　[Version policy](CHANGELOG.en.md#version-policy)
+
+Improved Su Luo’s facial lighting, added asset and combat test results, and tracked 11 X9 toolchain areas.
+<!-- release:end -->
+
 Turn a compatible copy of the original *WildFire* (无尽战区) client into a standalone Windows project. Scripts, UI files and scenes live in ordinary directories. Edit a script, close the preview and launch it again to see the change. The client runs without mounting or repacking BAG archives.
 
 **[Quick start](#quick-start)**　·　[X9 toolchain](#netease-x9-toolchain-status)　·　[Project layout (中文)](port/desktop/project/README.md)　·　[Deployment guide (中文)](WildFire.RestoreKit/README.md)　·　[Validation notes](docs/verification.md#english)

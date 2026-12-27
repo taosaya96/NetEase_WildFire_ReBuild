@@ -8,4 +8,6 @@
 
 验收需报告使用的命令、退出状态、生成位置以及两份 JSON 的 `passed`、`loose`、`mountedBag`。把文件校验、预览、完整战斗和编辑器保存分别报告。项目仍有未还原资源。仅在用户明确要求时另行验证战斗或编辑器。
 
+用户可见的变更和版本发布按 [版本维护流程](CONTRIBUTING.md#release-workflow) 更新中英文记录。版本与更新摘要以 [docs/releases.json](docs/releases.json) 为准，使用 `python -B tools/sync_release.py` 检查同步状态。
+
 修改前先运行 `python -B tools/check_repo.py`。引擎源码快照和工具受字节级校验保护，调整步骤见 [CONTRIBUTING.md](CONTRIBUTING.md)。提交前确认未跟踪任何原版资源、私有差异、依赖、账号、绝对用户路径和本机报告。

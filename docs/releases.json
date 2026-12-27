@@ -1,0 +1,108 @@
+{
+  "unreleased": [],
+  "releases": [
+    {
+      "version": "0.1.0",
+      "date": "2026-12-27",
+      "stage": {
+        "zh": "本地预览",
+        "en": "Local preview"
+      },
+      "summary": {
+        "zh": "改善苏洛面部光照，补充资源与战斗验收记录，列出 11 项 X9 工具链的还原进度。",
+        "en": "Improved Su Luo’s facial lighting, added asset and combat test results, and tracked 11 X9 toolchain areas."
+      },
+      "changes": [
+        {
+          "commit": "85f69dde9e37c796b729d845f47dd9bbff293bd2",
+          "title": {
+            "zh": "本地工程与部署",
+            "en": "Local project and setup"
+          },
+          "body": {
+            "zh": "发布恢复工具、源码快照和中英文部署指南。使用自备的原版资源和配套恢复包，可检查环境、补齐缺少的运行依赖，生成按目录加载的 Windows 工程。登录界面和练习场预览运行时均不挂载 BAG。",
+            "en": "Published the recovery tools, source snapshot and bilingual setup guide. Supply the original assets and matching private kit to check the environment, fetch missing runtime dependencies and build a Windows project. Both the login and arena previews read loose files without mounting BAG archives."
+          }
+        },
+        {
+          "commit": "a96bed8bc2679a3c86044245daba00887cfa5f4f",
+          "title": {
+            "zh": "资源核对",
+            "en": "Asset checks"
+          },
+          "body": {
+            "zh": "增加只读导出检查工具。独立工程核对了 50,063 个文件，其中 50,051 个为松散资源。另行核对 76 个原版 BAG 的 144,809 条导出记录，仍有 122,838 条未确认原路径，3 条校验失败的记录保留了原始字节。",
+            "en": "Added a read-only export checker. Verified 50,063 project files, including 50,051 loose assets. A separate audit covered 144,809 records from 76 original BAG archives. Original paths remain unknown for 122,838 records. The raw bytes of three records that failed validation were preserved."
+          }
+        },
+        {
+          "commit": "a96bed8bc2679a3c86044245daba00887cfa5f4f",
+          "title": {
+            "zh": "练习场验收范围",
+            "en": "Practice test coverage"
+          },
+          "body": {
+            "zh": "增加战斗日志核对工具。在原版客户端的隔离副本中，第二局的 15 笔正伤害与客户端累计值逐笔相符，合计 1,409 点。这些数据来自客户端上报，独立工程还没有接入完整战斗流程。",
+            "en": "Added a practice log checker. In the second session using an isolated copy of the original client, 15 positive damage events matched the client’s running total of 1,409. The client reported those values. Full combat is still pending in the standalone project."
+          }
+        },
+        {
+          "commit": "0fd4990e6d9b73461df2f07d272fc1e53f6cf453",
+          "title": {
+            "zh": "苏洛实机近景",
+            "en": "Su Luo close-up"
+          },
+          "body": {
+            "zh": "加入 Portrait.cmd，修正面部法线和光照，更新双语首页截图。按 P 查看近景，按 R 回到全景。退出后自动移除临时材质和相机设置，原有练习场入口保留。",
+            "en": "Added Portrait.cmd, corrected facial normals and lighting, and refreshed both homepage screenshots. Press P for the close-up or R for the wide view. Temporary materials and camera settings are removed on exit. The regular practice shortcut remains available."
+          }
+        },
+        {
+          "commit": "a65afd0918ced794edc5734f42c4fd61828034d5",
+          "title": {
+            "zh": "网易 X9 工具链清单",
+            "en": "NetEase X9 toolchain status"
+          },
+          "body": {
+            "zh": "逐项列出 11 个工具链环节的现有能力、缺失输入和待验收工作，涵盖脚本、场景、角色、动画、特效及界面。",
+            "en": "Documented current capabilities, missing inputs and outstanding checks across 11 areas, including scripts, scenes, characters, animation, effects and UI."
+          }
+        },
+        {
+          "site": true,
+          "commit": "8f22c3a9b88f5b43af5c4152d75279629affe7a8",
+          "title": {
+            "zh": "中英文项目网站",
+            "en": "Bilingual project site"
+          },
+          "body": {
+            "zh": "将项目介绍、部署指南和验收记录发布到 GitHub Pages，提供中英文切换和手机布局，保留原主题页及问题看板。",
+            "en": "Published the overview, setup guide and validation notes on GitHub Pages with language switching and a mobile layout. Preserved the original theme and issue board."
+          }
+        }
+      ],
+      "pending": {
+        "zh": "独立工程的完整战斗、剩余资源还原，以及 WorldEditor 保存后重新打开场景的兼容性仍待验证。",
+        "en": "Full combat in the standalone project, recovery of the remaining assets and reopening scenes saved by WorldEditor still need verification."
+      }
+    }
+  ],
+  "policy": [
+    {
+      "zh": "将已合并、用户可见的变更先记入「未发布」，同时补齐中英文说明和对应提交。计划与待验收事项单列。",
+      "en": "Log merged, user-visible changes under Unreleased in both languages with the relevant commit. Keep plans and outstanding checks separate."
+    },
+    {
+      "zh": "版本号采用「主版本.次版本.修订号」。不兼容变更升主版本，兼容的新功能升次版本，兼容修复升修订号。纯文案调整无需单独发版。",
+      "en": "Use MAJOR.MINOR.PATCH. Increase the major number for breaking changes, minor for compatible features and patch for compatible fixes. Copy edits do not require a release."
+    },
+    {
+      "zh": "每版记录发布日期、更新简述、验证环境和已知限制。区分文件核对、独立工程实测和原版客户端实测，未验证的功能保留待验收标记。",
+      "en": "Record the date, summary, test environment and limitations for each release. Distinguish file audits, standalone tests and original-client tests. Mark unverified features as pending."
+    },
+    {
+      "zh": "发版时按日期从新到旧排列，同步 VERSION、双语日志、仓库首页和网站。检查通过后，在源码仓库创建与版本一致的 vX.Y.Z 标签。已发布的标签保持不变，后续更正另记。",
+      "en": "List releases newest first. Sync VERSION, both changelogs, the repository homepages and the site. After checks pass, tag the source repository with vX.Y.Z. Keep published tags fixed and record corrections separately."
+    }
+  ]
+}

@@ -2,6 +2,12 @@
 
 # WildFire Rebuild · 无尽战区本地工程重建
 
+<!-- release:start -->
+**当前版本 `v0.1.0` · 本地预览 · 2026-12-27**　·　**[更新日志](CHANGELOG.md)**　·　[版本维护规则](CHANGELOG.md#版本维护规则)
+
+改善苏洛面部光照，补充资源与战斗验收记录，列出 11 项 X9 工具链的还原进度。
+<!-- release:end -->
+
 将自己持有的《无尽战区》客户端资源整理成一个独立的 Windows 工程。脚本、界面与场景按目录存放。修改脚本、退出并重新打开预览即可查看效果，运行时不挂载 BAG，也无需重新封包。
 
 **[快速开始](#快速开始)**　·　[X9 工具链](#网易-x9-工具链还原清单)　·　[工程目录](port/desktop/project/README.md)　·　[部署手册](WildFire.RestoreKit/README.md)　·　[验收记录](docs/verification.md)
