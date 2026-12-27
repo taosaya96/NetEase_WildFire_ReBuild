@@ -6,7 +6,7 @@
 
 ```powershell
 python -X utf8 -B tools/check_repo.py
-python -X utf8 -B -m unittest port.desktop.ui.test_bindings port.desktop.test_spaces port.desktop.test_api_audit port.desktop.test_literals port.desktop.test_window_profile tools.test_practice tools.test_exports
+python -X utf8 -B -m unittest port.desktop.ui.test_bindings port.desktop.test_spaces port.desktop.test_api_audit port.desktop.test_literals port.desktop.test_window_profile tools.test_practice tools.test_exports tools.test_portrait
 ```
 
 第一条命令使用 Python 3.11 以上的标准库，比较源代码快照与展开文件，核对清单、基线统计、首页引用和双语切换链接。第二条只运行隔离测试。两者均不要求游戏包，不检查实际图形效果。

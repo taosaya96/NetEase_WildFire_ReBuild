@@ -6,10 +6,10 @@
 
 **[快速开始](#快速开始)**　·　[工程目录](port/desktop/project/README.md)　·　[部署手册](WildFire.RestoreKit/README.md)　·　[验收记录](docs/verification.md)
 
-| 登录界面 · `Start.cmd` | 练习场 · `Practice.cmd` |
+| 登录界面 · `Start.cmd` | 苏洛近景 · [`Portrait.cmd`](Portrait.cmd) |
 | --- | --- |
-| [![本地登录界面预览](docs/media/login.jpg)](docs/media/login.jpg) | [![练习场与角色预览](docs/media/practice.jpg)](docs/media/practice.jpg) |
-| 检查布局、输入框和按钮。无需登录账号。 | WASD 移动镜头，Q / E 升降，方向键转向，R 复位，Esc 退出。 |
+| [![本地登录界面预览](docs/media/login.jpg)](docs/media/login.jpg) | [![苏洛在练习场的实时近景](docs/media/portrait.png)](docs/media/portrait.png) |
+| 检查布局、输入框和按钮。无需登录账号。 | P 切到近景，R 恢复全景。WASD 移动，Q / E 升降，方向键转向，Esc 退出。 |
 
 > **当前版本为本地预览。** 登录界面、场景、角色与自由相机均已实测。完整战斗玩法、未还原资源及 WorldEditor 保存兼容性仍未完成验收。原版客户端的对战记录不能代替独立工程的实测。
 
@@ -43,6 +43,7 @@ cd NetEase_WildFire_ReBuild
 - **指定输入**　如果恢复包放在其他位置，给前两条命令加 `-Kit "D:\Archive\WildFire.RestoreKit.zip"`。将 `-Root` 后的路径换成你的原版资源目录。
 - **检查环境**　导入器核对差异包和依赖的 SHA-256。默认部署可以自动下载并验证缺少的运行依赖。`-Offline` 禁止下载，`-NoLaunch` 只恢复并校验文件。
 - **运行工程**　打开 `WildFire.Project\Start.cmd` 或 `WildFire.Project\Practice.cmd`，每次只开一个客户端。启动报告见 `WildFire.Project\logs`。
+- **复现首页近景**　工程恢复后，在仓库根目录双击 `Portrait.cmd`。它使用原模型与贴图，临时加载角色专用光照和相机，退出后自动移除。需 Python 3.11+ 和系统 DirectX 9 运行库。`Practice.cmd` 保留原预览。详见[近景说明](docs/portrait.md)。
 - **从源码构建**　另需完整研究资料、引擎输入和编译环境。按[源码重建说明](WildFire.RestoreKit/README.md#从源码重新编译)使用 `-FromSource`，默认部署复用本机配套程序。
 
 ### 交给 AI 的一句话

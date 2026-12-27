@@ -91,7 +91,7 @@ def verify_data():
 
 def verify_pages():
     count = 0
-    for name in ("README.md", "README.en.md", "docs/verification.md", "CONTRIBUTING.md", "AGENTS.md", "docs/index.html", "docs/en.html", "docs/site.css"):
+    for name in ("README.md", "README.en.md", "docs/verification.md", "docs/portrait.md", "CONTRIBUTING.md", "AGENTS.md", "docs/index.html", "docs/en.html", "docs/site.css"):
         file = ROOT / name
         data = file.read_text("utf8")
         if file.suffix == ".md":

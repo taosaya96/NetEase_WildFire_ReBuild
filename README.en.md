@@ -6,10 +6,10 @@ Turn a compatible copy of the original *WildFire* (无尽战区) client into a s
 
 **[Quick start](#quick-start)**　·　[Project layout (中文)](port/desktop/project/README.md)　·　[Deployment guide (中文)](WildFire.RestoreKit/README.md)　·　[Validation notes](docs/verification.md#english)
 
-| Login screen · `Start.cmd` | Practice arena · `Practice.cmd` |
+| Login screen · `Start.cmd` | Su Luo close-up · [`Portrait.cmd`](Portrait.cmd) |
 | --- | --- |
-| [![Local login screen preview](docs/media/login.jpg)](docs/media/login.jpg) | [![Character and practice arena](docs/media/practice.jpg)](docs/media/practice.jpg) |
-| Inspect the layout, input fields and buttons without signing in. | Move with WASD, change altitude with Q / E, turn with the arrow keys, reset with R and exit with Esc. |
+| [![Local login screen preview](docs/media/login.jpg)](docs/media/login.jpg) | [![Su Luo in the practice arena](docs/media/portrait.png)](docs/media/portrait.png) |
+| Inspect the layout, input fields and buttons without signing in. | Press P for the close-up or R for a wide view. Use WASD to move, Q / E for height, arrow keys to turn and Esc to exit. |
 
 > **This release is a local preview.** We have verified the login screen, arena, character rendering and free camera. Full combat, recovery of the remaining assets and WorldEditor save compatibility are still open. Combat tests on the original client apply only to that client.
 
@@ -43,6 +43,7 @@ Run each command from the repository root in PowerShell. Check that each step su
 - **Custom paths** — Add `-Kit "D:\Archive\WildFire.RestoreKit.zip"` to the first two commands if the restore kit is elsewhere. Set `-Root` to your original game directory.
 - **Dependencies** — The importer checks SHA-256 digests for the overlay and dependency archives. Deployment can download and verify missing runtime dependencies. Use `-Offline` to disable downloads or `-NoLaunch` to restore and verify files without opening the client.
 - **Preview** — Open `WildFire.Project\Start.cmd` or `WildFire.Project\Practice.cmd`. Run one client at a time. Look for reports under `WildFire.Project\logs`.
+- **Reproduce the portrait** — After restoring the project, open `Portrait.cmd` at the repository root. It loads the original model and textures with temporary character lighting and a new camera. Requires Python 3.11+ and the system DirectX 9 runtime. `Practice.cmd` keeps its original appearance. See [portrait mode](docs/portrait.md#english).
 - **Build from source** — This requires the full research tree, engine sources and build tooling. See [source build instructions in Chinese](WildFire.RestoreKit/README.md#从源码重新编译) for `-FromSource`. Default deployment uses the matching local prebuilt client.
 
 ### One prompt for a local AI assistant
