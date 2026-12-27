@@ -1,0 +1,20 @@
+reference,scenes,fields,branch
+area/yiwfb01/yiw_dj01_1562.model,zd_qjlx | zd_qjlx_main01,resource,DX9_Field
+area/zd_gangtyz/gangtyz_jz10_01_6390.model,train_gangtyz0 | trainstation_gangtyz | zd_gangtyz_sun | zd_gangtyztest,model,DX9_FX
+effect/element/model/track/com_surface_ui/surface_ground_02.bmp,surface_ui,Texture,DX9_FX
+effect/element/model/track/qudong_shuizhu.model,zd_qjlx | zd_qjlx_main01,model,DX9_Field | DX9_FX
+materials/occluder.mfm,metrocity_test_shader | zd_qjlx | zd_qjlx_main01,fx,DX9_Field
+objects/area/loulg/model/loulg_jztt02_1562.model,zc_new01 | zc_new01______,model,DX9_FX
+particle/other/haha.model,metrocity_test_shader,model,DX9_FX
+scencs/model/baidsd_hl_dj06/baidsd_hl_dj06.model,zd_qjlx | zd_qjlx_main01,model,DX9_Field | DX9_FX
+textures/building/building_bill_1292_01_h.bmp,zd_qjlx | zd_qjlx_main01,Texture,DX9_Field
+textures/building/building_door_1292_01_h.bmp,zd_qjlx | zd_qjlx_main01,Texture,DX9_Field
+textures/building/building_suclpture_0635_02_02_h.bmp,zd_qjlx | zd_qjlx_main01,Texture,DX9_Field
+textures/building/zc_backdrop_0635_n.bmp,zd_qjlx | zd_qjlx_main01,Texture,DX9_Field
+textures/building/zc_backdrop_0635_s.tga,zd_qjlx | zd_qjlx_main01,Texture,DX9_Field
+textures/building/zc_jz05_0635_bridge_h.bmp,zd_qjlx | zd_qjlx_main01,Texture,DX9_Field
+textures/building/zc_jz05_0635_surbase01_h.bmp,zd_qjlx | zd_qjlx_main01,Texture,DX9_Field
+textures/building/zc_stonewall06_0635_h.bmp,zd_qjlx | zd_qjlx_main01,Texture,DX9_Field
+textures/building/zc_surbase01_0635_h.bmp,zd_qjlx | zd_qjlx_main01,Texture,DX9_Field
+textures/terrian/ground_stone_1292_10_h.bmp,zd_qjlx | zd_qjlx_main01,Texture,DX9_Field
+textures/zd_qjlx/zd_floor.dds,zd_qjlx | zd_qjlx_01 | zd_qjlx_04 | zd_qjlx_main01,terrainTexture,DX9_Field

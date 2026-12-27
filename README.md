@@ -62,7 +62,7 @@ cd NetEase_WildFire_ReBuild
 | --- | --- |
 | 独立工程 | [基线](WildFire.RestoreKit/data/inputs.json)中的 50,063 个文件通过校验，其中有 50,051 份松散资源、7,446 个脚本模块、20,099 个 WAP 界面文件。 |
 | 运行时 | 登录和练习场两份[预览报告](WildFire.RestoreKit/data/verification.json)均为 `passed=true`、`loose=true`、`mountedBag=false`。 |
-| 原版资源 | 预览首次导入使用 26 个包。另对 76 个原包做的完整索引核对中，仍有 122,838 条记录未验证原路径。 |
+| 原版资源 | 预览首次导入使用 26 个包。[全包路径索引](docs/resource-index/README.md)涵盖 76 包、144,809 条记录，已定位 141,398 条，仍有 3,411 条未定位。 |
 | 战斗与编辑 | 原版隔离客户端已测到 AI 伤害和装备购买。第二局[两端日志](docs/verification.md#战斗验收)逐笔对上 15 次正伤害，共 1,409 点。独立工程仅提供预览。WorldEditor 保存和重开场景仍待验证。 |
 
 ## 网易 X9 工具链还原清单
@@ -75,7 +75,7 @@ cd NetEase_WildFire_ReBuild
 | --- | --- | --- |
 | [X9 客户端构建](port/desktop/VERIFICATION.md) | 已用 BigWorld 14.4.1 构建本地客户端。 | 缺少与发行版 `wf.exe` 对应的网易 X9 C++ 分支，无法按原工程配置重新构建。 |
 | [X9 脚本编译与发布](port/recover_scripts.py) | 恢复的脚本可用标准 CPython 2.7 编译。 | 缺少原版 `.o` 生成流程。110 个模块的顶层字节码长度不同，仍需核对行为。 |
-| [BAG 资源发布与索引](docs/verification.md) | 已核对 76 个包的 144,809 条记录。 | 缺少完整路径表及原发布流程。122,838 条记录无可信路径。3 条校验失败的记录已原样保留，其中 1 条也缺路径。 |
+| [BAG 资源发布与索引](docs/resource-index/README.md) | 本轮新增 62,729 条路径。27 个地图包的非零键记录均已定位。 | 仍缺 323 个外部引用路径。3 条损坏记录已定位并原样保留。原发布流程待还原。 |
 
 ### 已有部分适配，仍待还原或验收
 

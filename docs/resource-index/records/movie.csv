@@ -1,0 +1,15 @@
+key,resource,kind,bytes,basis,method
+00000000,,zero-key,0,unassigned,unassigned
+44b9bbbd,movie/hero_05/__d__,directory,52,baseline,baseline
+8364f845,movie/__check_sum__,checksum,20,baseline,baseline
+8877e48d,movie/combo_teach/151.ogg,asset,156346,baseline,baseline
+a91ceca1,movie/hero_05/hero_05_e.movie,asset,90,baseline,baseline
+ad70c596,movie/opencg.movie,asset,68,baseline,baseline
+beb2dd40,movie/combo_teach/151.avi,asset,599676,baseline,baseline
+c34d825d,movie/hero_05/hero_05_e.ogg,asset,112944,baseline,baseline
+c746e4ff,movie/hero_05/hero_05_e.avi,asset,624046,baseline,baseline
+c7ad5cf5,movie/combo_teach/__d__,directory,32,baseline,baseline
+ce0a2cc2,movie/opencg.avi,asset,26614172,baseline,baseline
+cf354134,movie/__d__,directory,60,baseline,baseline
+d1f2b243,movie/opencg.ogg,asset,1388566,baseline,baseline
+ff91cb5f,movie/combo_teach/151.movie,asset,86,baseline,baseline

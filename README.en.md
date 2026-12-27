@@ -62,7 +62,7 @@ Run each command from the repository root in PowerShell. Check that each step su
 | --- | --- |
 | Standalone project | All 50,063 files in the [baseline](WildFire.RestoreKit/data/inputs.json) matched. It includes 50,051 loose assets, 7,446 script modules and 20,099 WAP interface files. |
 | Runtime | Both [preview reports](WildFire.RestoreKit/data/verification.json) show `passed=true`, `loose=true` and `mountedBag=false`. |
-| Original assets | The first import uses 26 archives. A separate review of all 76 original archives found 122,838 records without a verified path. |
+| Original assets | The preview initially imports 26 archives. The [complete archive index](docs/resource-index/README.en.md) covers 144,809 records in 76 archives. Of these, 141,398 have paths and 3,411 remain unmapped. |
 | Combat and editing | The isolated original client showed AI damage and equipment purchases. In a second run, [both logs](docs/verification.md#english) agreed on 15 positive hits totaling 1,409 damage. The standalone project supports preview only. WorldEditor save and reload compatibility remains unverified. |
 
 ## NetEase X9 toolchain status
@@ -75,7 +75,7 @@ Run each command from the repository root in PowerShell. Check that each step su
 | --- | --- | --- |
 | [X9 client build](port/desktop/VERIFICATION.md) | The local client builds on BigWorld 14.4.1. | The NetEase X9 C++ branch matching the shipped `wf.exe` is missing, so the original build cannot be reproduced. |
 | [X9 script compiler](port/recover_scripts.py) | Recovered scripts compile with standard CPython 2.7. | The original `.o` build process is unavailable. Top-level bytecode lengths differ in 110 modules. Their behavior needs comparison. |
-| [BAG publishing and indexing](docs/verification.md#english) | We checked 144,809 records across 76 archives. | The full path index and release process are missing. 122,838 records lack verified paths. Three records failed checksum validation and were preserved raw, including one with an unknown path. |
+| [BAG publishing and indexing](docs/resource-index/README.en.md) | Added 62,729 mappings. All nonzero keys in the 27 map archives have paths. | 323 external paths remain missing. Three damaged records have paths and were preserved raw. The original release process is still missing. |
 
 ### Partial implementations and open checks
 

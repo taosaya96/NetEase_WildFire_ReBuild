@@ -1,0 +1,14 @@
+key,resource,kind,bytes,basis,method
+00000000,,zero-key,0,unassigned,unassigned
+1b796d81,universes/eg/jiemian_02/ffff0000o.chunk,asset,2411,baseline,baseline
+26c4e323,universes/eg/jiemian_02/ffffffffo.cdata,asset,78160,baseline,baseline
+27d5198c,universes/eg/jiemian_02/ffff0000o.cdata,asset,78160,baseline,baseline
+417057ef,universes/eg/jiemian_02/foliage.xml,asset,441,derived-name,foliage-schema
+5f6bff7c,universes/eg/jiemian_02/0000ffffo.cdata,asset,78160,baseline,baseline
+8364f845,universes/eg/jiemian_02/__check_sum__,checksum,20,index-metadata,metadata
+846f79d1,universes/eg/jiemian_02/00000000o.chunk,asset,2545,baseline,baseline
+85db4832,universes/eg/jiemian_02/space.settings,asset,1839,baseline,baseline
+93c169f1,universes/eg/jiemian_02/ffffffffo.chunk,asset,888,baseline,baseline
+a456bc7b,universes/eg/jiemian_02/0000ffffo.chunk,asset,1506,baseline,baseline
+bde724ef,universes/eg/jiemian_02/00000000o.cdata,asset,78160,baseline,baseline
+cf354134,universes/eg/jiemian_02/__d__,directory,164,index-metadata,dlist-key

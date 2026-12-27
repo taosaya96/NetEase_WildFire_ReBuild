@@ -1,0 +1,17 @@
+key,resource,kind,bytes,basis,method
+00000000,,zero-key,0,unassigned,unassigned
+1b796d81,universes/eg/jiemian_01/ffff0000o.chunk,asset,1716,baseline,baseline
+26c4e323,universes/eg/jiemian_01/ffffffffo.cdata,asset,78160,baseline,baseline
+27d5198c,universes/eg/jiemian_01/ffff0000o.cdata,asset,78160,baseline,baseline
+417057ef,universes/eg/jiemian_01/foliage.xml,asset,441,derived-name,foliage-schema
+4e4ef5be,universes/eg/jiemian_01/sea/db36e853.47fa4323.2bec0f8e.c0c88fb8.xml,asset,295,reference,sea-uid
+5f6bff7c,universes/eg/jiemian_01/0000ffffo.cdata,asset,78160,baseline,baseline
+8364f845,universes/eg/jiemian_01/__check_sum__,checksum,20,index-metadata,metadata
+846f79d1,universes/eg/jiemian_01/00000000o.chunk,asset,2703,baseline,baseline
+85312d2a,universes/eg/jiemian_01/sea/3eeb6b8b.4e7ed3f8.fbfd9aa5.525994c5.xml,asset,284,reference,sea-uid
+85db4832,universes/eg/jiemian_01/space.settings,asset,1758,baseline,baseline
+93c169f1,universes/eg/jiemian_01/ffffffffo.chunk,asset,4366,baseline,baseline
+a456bc7b,universes/eg/jiemian_01/0000ffffo.chunk,asset,5710,baseline,baseline
+b3f5ac9d,universes/eg/jiemian_01/sea/__d__,directory,92,index-metadata,dlist-key
+bde724ef,universes/eg/jiemian_01/00000000o.cdata,asset,78160,baseline,baseline
+cf354134,universes/eg/jiemian_01/__d__,directory,168,index-metadata,dlist-key

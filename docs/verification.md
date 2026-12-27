@@ -12,16 +12,18 @@
 
 ## 原版资源覆盖
 
-另外从头核对了 76 个原始 BAG 文件的 SHA-256，以及此前导出的 144,809 条记录对应文件的大小和摘要。与已有清单的差异为 0。此核对只说明文件与保存时一致。
+[本轮资源索引](resource-index/README.md)覆盖 76 个原包、144,809 条记录。按所属包与键核对后新增 62,729 条映射，部分名称由引用和命名规则推定。3 条损坏记录均已定位，原始记录仍单独保留。
 
-| 已有导出的去向 | 已确认路径 | 未确认路径 | 合计 |
+| 去向 | 已有路径 | 无路径 | 合计 |
 | --- | ---: | ---: | ---: |
-| 命名松散资源 | 21,969 | 0 | 21,969 |
-| 以编号保留的内容 | 0 | 122,837 | 122,837 |
-| 校验失败后保留的原始记录 | 2 | 1 | 3 |
-| 合计 | 21,971 | 122,838 | 144,809 |
+| 非空文件 | 134,988 | 3,178 | 138,166 |
+| 目录索引 | 6,327 | 154 | 6,481 |
+| 校验信息 | 76 | 0 | 76 |
+| 空文件和零键空记录 | 4 | 79 | 83 |
+| 损坏记录 | 3 | 0 | 3 |
+| 合计 | 141,398 | 3,411 | 144,809 |
 
-未确认路径中含 76 条零键空记录。`gui/gamma/common/bg/tips_bg.wap` 与缺失的 `gui/gamma/system/battle/multikill/tips_bg.wap` 只有文件名相同，未拿前者替代后者。独立工程的文件数还包括本地适配和生成的文件，不能与全包索引条数相减来推算丢失文件数。
+复核了原始 BAG、基线内容和新增映射的文件摘要。27 个地图包内的 1,945 条非零键记录均已定位，仍有 323 个外部路径缺失。分包索引和独立预览的构建基线分开统计，静态检查没有验证完整运行效果。
 
 ## 战斗验收
 
@@ -49,7 +51,7 @@
 The standalone preview, an isolated original client and local server protocol tests were checked separately on Windows x64 on 27 December 2026.
 
 - **Standalone project.** All 50,063 baseline files matched their recorded sizes and SHA-256 digests. The project includes 50,051 loose resources. Both launch reports show `passed=true`, `loose=true` and `mountedBag=false`. The repeat arena preview recorded 60 imports, three ray hits, verified actor and camera checks and exit code 0.
-- **Original assets.** All 76 archive digests and 144,809 exported records matched the existing manifests. Of the 21,971 records with known paths, 21,969 were exported by name. Another 122,838 records lack verified paths, including 76 empty zero-key entries. Three damaged records remain in raw form, two with known paths. The counts include records outside the standalone preview. A file with the same name in a different directory was not substituted for the missing multikill panel background.
+- **Original assets.** The [resource index](resource-index/README.en.md) covers 144,809 records in 76 archives. We verified the archive and file digests. Of the 141,398 mapped entries, 134,988 are nonempty assets. All three damaged records now have paths and remain preserved raw. The 3,411 unmapped records include 76 empty zero-key entries. All nonzero records in the 27 map archives have paths, while 323 external references remain missing. This static audit is separate from the playable preview baseline.
 - **First original-client run.** The HUD and opponent were visible. The server logged a mouse attack request and 12 AI hits that reduced player HP. Two purchases via F2 raised maximum HP from 1,213 to 1,433 and then 1,763.
 - **Second original-client run.** Of 16 requests, the server labeled one Q, two E, two R and four left clicks. Seven were unclassified. These requests do not identify the operator. The player lost HP to six AI hits.
 - **Damage comparison.** Each of the 16 applied events matched the target's HP change for that event. One dealt zero damage. All 15 positive amounts and running totals matched the client counter in order, totaling **1,409 damage**. The server used client-reported damage. This does not validate independent damage calculation. The final counter was verified in the logs only. Five configuration items were restored and the original account database digest remained unchanged.

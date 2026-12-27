@@ -1,0 +1,5 @@
+key,resource,kind,bytes,basis,method
+00000000,,zero-key,0,unassigned,unassigned
+7be190fa,,unnamed-data,44,unassigned,unassigned
+8364f845,char/decal/__check_sum__,checksum,20,index-metadata,metadata
+cf354134,char/decal/__d__,directory,28,index-metadata,dlist-key
