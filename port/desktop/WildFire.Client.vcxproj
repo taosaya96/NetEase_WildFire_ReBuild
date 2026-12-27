@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Hybrid|Win32">
+      <Configuration>Hybrid</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <ProjectGuid>{DB15BA3C-A6CA-4DDA-A1FD-DEF83EA5112B}</ProjectGuid>
+    <Keyword>MakeFileProj</Keyword>
+    <RootNamespace>WildFireClient</RootNamespace>
+    <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
+  </PropertyGroup>
+  <PropertyGroup>
+    <HasCppTargets Condition="Exists('$(VCTargetsPath)\Microsoft.Cpp.Default.props') and Exists('$(VCTargetsPath)\Microsoft.Cpp.props') and Exists('$(VCTargetsPath)\Microsoft.Cpp.targets')">true</HasCppTargets>
+    <ProjectDir Condition="'$(ProjectDir)' == ''">$(MSBuildThisFileDirectory)</ProjectDir>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" Condition="'$(HasCppTargets)' == 'true'" />
+  <PropertyGroup Label="Configuration">
+    <ConfigurationType>Makefile</ConfigurationType>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" Condition="'$(HasCppTargets)' == 'true'" />
+  <PropertyGroup>
+    <Desk>$(ProjectDir)..\build\desktop</Desk>
+    <BW>$(Desk)\programming\bigworld</BW>
+    <OutDir>$(Desk)\game\bin\client\win32\</OutDir>
+    <IntDir>$(Desk)\win32\vs\</IntDir>
+    <NMakeBuildCommandLine>python -X utf8 -B "$(ProjectDir)restore.py" --build</NMakeBuildCommandLine>
+    <NMakeReBuildCommandLine>python -X utf8 -B "$(ProjectDir)restore.py" --build --configure</NMakeReBuildCommandLine>
+    <NMakeCleanCommandLine>python -X utf8 -B "$(ProjectDir)build_client.py" --target clean</NMakeCleanCommandLine>
+    <NMakeOutput>$(OutDir)bwclient_h.exe</NMakeOutput>
+    <NMakePreprocessorDefinitions>BW_CLIENT;WIN32;_WINDOWS;_HYBRID;CODE_INLINE;UNICODE;_UNICODE;$(NMakePreprocessorDefinitions)</NMakePreprocessorDefinitions>
+    <NMakeIncludeSearchPath>$(BW)\lib;$(BW)\client;$(BW)\third_party;$(BW)\third_party\python\Include;$(BW)\third_party\python\PC;$(NMakeIncludeSearchPath)</NMakeIncludeSearchPath>
+    <LocalDebuggerCommand>python.exe</LocalDebuggerCommand>
+    <LocalDebuggerCommandArguments>-X utf8 -B "$(ProjectDir)probe_client.py" --visible --seconds 120</LocalDebuggerCommandArguments>
+    <LocalDebuggerWorkingDirectory>$(ProjectDir)</LocalDebuggerWorkingDirectory>
+    <DebuggerFlavor>WindowsLocalDebugger</DebuggerFlavor>
+  </PropertyGroup>
+  <ItemGroup>
+    <ClCompile Include="$(BW)\client\**\*.cpp;$(BW)\lib\**\*.cpp" />
+    <ClInclude Include="$(BW)\client\**\*.hpp;$(BW)\lib\**\*.hpp;*.ipp;bag\*.hpp" />
+    <None Include="*.py;scripts\**\*.py;bag\*.py;wire\*.py;*.json;*.md" />
+    <None Include="$(BW)\CMakeLists.txt;$(BW)\client\CMakeLists.txt" />
+    <None Include="$(ProjectDir)..\build\recovered\ENTITIES_PY\**\*.py" />
+    <None Include="$(Desk)\game\res\scripts\entity_defs\**\*.def;$(Desk)\game\res\*.xml" />
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" Condition="'$(HasCppTargets)' == 'true'" />
+  <Import Project="Standalone.targets" Condition="'$(HasCppTargets)' != 'true'" />
+</Project>
+

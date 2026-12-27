@@ -1,0 +1,16 @@
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 15.0.26228.4
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "WildFire.Client", "port\desktop\WildFire.Client.vcxproj", "{DB15BA3C-A6CA-4DDA-A1FD-DEF83EA5112B}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Hybrid|Win32 = Hybrid|Win32
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{DB15BA3C-A6CA-4DDA-A1FD-DEF83EA5112B}.Hybrid|Win32.ActiveCfg = Hybrid|Win32
+		{DB15BA3C-A6CA-4DDA-A1FD-DEF83EA5112B}.Hybrid|Win32.Build.0 = Hybrid|Win32
+	EndGlobalSection
+EndGlobal
+

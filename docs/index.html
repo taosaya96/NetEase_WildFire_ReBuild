@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>WildFire Rebuild · 无尽战区本地工程重建</title>
+<link rel="icon" href="mark.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="en" href="en.html">
+<link rel="stylesheet" href="site.css">
+<script defer src="site.js"></script>
+</head>
+<body>
+<header id="top"><div class="wrap bar">
+<a class="brand" href="#top"><img src="mark.svg" alt="" width="42" height="29"> WILDFIRE <span>REBUILD</span></a>
+<nav aria-label="项目导航"><a href="#preview">实机预览</a><a href="#start">快速开始</a><a href="#scope">验收范围</a></nav>
+<a class="manual lang" href="en.html" lang="en" hreflang="en">English ⇄</a>
+</div></header>
+<main>
+<section class="hero" aria-labelledby="heading"><div class="wrap hero-body">
+<div class="hero-text">
+<div class="kicker">WILDFIRE &nbsp; / &nbsp; LOCAL CLIENT</div>
+<h1 id="heading">无尽战区<br><strong>本地工程重建</strong></h1>
+<p>把自己持有的原版客户端整理成可直接修改的本地工程。运行时从目录读取脚本、界面和场景，无需挂载或重打 BAG。</p>
+<div class="actions"><a href="#start" class="play">快速开始 ↓</a><a class="jump" href="#preview">查看实机画面 <span>↘</span></a></div>
+</div>
+<div class="frame-note"><b></b> 练习场实机画面</div>
+</div></section>
+<section class="wrap numbers" aria-label="工程基线">
+<div><strong>50,051</strong><span>松散资源文件</span></div>
+<div><strong>7,446</strong><span>脚本模块</span></div>
+<div><strong>20,099</strong><span>WAP 界面文件</span></div>
+<div><strong>0</strong><span>运行时挂载的 BAG</span></div>
+</section>
+<section class="wrap block" id="preview">
+<div class="kicker">01 &nbsp;/&nbsp; PREVIEW</div>
+<div class="row"><h2>两个预览入口</h2><a class="textlink" href="../README.md">README ↗</a></div>
+<div class="preview-grid">
+<article><a class="shot" href="media/login.jpg"><img loading="lazy" src="media/login.jpg" alt="登录界面"><span>查看大图 ↗</span></a>
+<div class="row"><h3>登录界面</h3><code>Start.cmd</code></div><p>查看背景、文字、输入框和按钮布局。无需输入账号。</p></article>
+<article><a class="shot" href="media/practice.jpg"><img loading="lazy" src="media/practice.jpg" alt="练习场与角色"><span>查看大图 ↗</span></a>
+<div class="row"><h3>练习场与角色</h3><code>Practice.cmd</code></div><p>WASD 移动镜头，Q / E 升降，方向键转向，R 复位，Esc 退出。</p></article>
+</div>
+</section>
+<section class="wrap block setup" id="start">
+<div><div class="kicker">02 &nbsp;/&nbsp; SETUP</div>
+<h2>快速开始</h2>
+<p>请准备 Windows 10/11 x64、PowerShell 5.1 和可用的 Direct3D 9 环境，预留至少 5 GiB 空间。</p>
+<p>在仓库同级放好原版 <code>client/res</code> 与配套的私有 <code>WildFire.RestoreKit.zip</code>。两者均需自备。恢复器可以下载并校验缺少的运行依赖。</p>
+<a class="textlink" href="../README.md">查看安装说明 ↗</a></div>
+<div class="commands">
+<div class="switch"><button class="active" data-pane="cmd" aria-pressed="true">PowerShell</button><button data-pane="ask" aria-pressed="false">交给 AI</button></div>
+<div class="snippet" id="cmd">
+<p>在仓库根目录按顺序运行，检查通过后再继续。</p>
+<pre>.\Import-Kit.cmd -CheckOnly
+.\Import-Kit.cmd
+.\WildFire.RestoreKit\Restore.cmd -Root "..\client\res" -CheckOnly
+.\WildFire.RestoreKit\Restore.cmd -Root "..\client\res"</pre>
+</div>
+<div class="snippet" id="ask" hidden><p>发给能够访问本地工程目录的 AI。</p><pre>请按 NetEase_WildFire_ReBuild 仓库中的 AGENTS.md 检查和导入已提供的本地恢复包，从我的原始 client/res 独立恢复项目，自动补齐依赖，保留原文件并依次验收登录和练习场预览。</pre></div>
+<div class="copybar"><span role="status" id="notice"></span><button id="copy">复制命令</button></div>
+</div></section>
+<section class="wrap block" id="scope">
+<div class="kicker">03 &nbsp;/&nbsp; VERIFICATION</div>
+<div class="row"><h2>验收范围</h2><a class="textlink" href="verification.md">查看验收记录 ↗</a></div>
+<div class="scope-line pass"><b>已验证</b><h3>独立工程预览</h3><p>登录界面、场景和角色加载、相机移动与复位。两个预览入口都从本地目录读取文件。</p></div>
+<div class="scope-line"><b>待验收</b><h3>完整战斗玩法</h3><p>原版隔离客户端已验证 AI 伤害和装备购买。独立工程尚未完成端到端对战验收。</p></div>
+<div class="scope-line"><b>待验收</b><h3>资源完整性</h3><p>当前预览基线已验证。另有 122,838 条原始记录未获得可信路径。</p></div>
+<div class="scope-line"><b>待验收</b><h3>WorldEditor 保存兼容性</h3><p>场景保存和重开尚未验证，请勿直接回写原始资源。</p></div>
+</section>
+</main>
+<footer><div class="wrap bar"><a href="#top" class="brand"><img src="mark.svg" alt="" width="39" height="25"> WILDFIRE</a><p>非官方本地研究项目 · 游戏画面与原版资源归相关权利方所有</p><a href="en.html">English ⇄</a></div></footer>
+</body></html>

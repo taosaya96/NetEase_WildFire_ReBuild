@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>WildFire Rebuild · Local client project</title>
+<link rel="icon" href="mark.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="zh-CN" href="index.html">
+<link rel="stylesheet" href="site.css">
+<script defer src="site.js"></script>
+</head>
+<body>
+<header id="top"><div class="wrap bar">
+<a class="brand" href="#top"><img src="mark.svg" alt="" width="42" height="29"> WILDFIRE <span>REBUILD</span></a>
+<nav aria-label="Sections"><a href="#preview">Preview</a><a href="#start">Quick start</a><a href="#scope">Validation</a></nav>
+<a class="manual lang" href="index.html" lang="zh-CN" hreflang="zh-CN">简体中文 ⇄</a>
+</div></header>
+<main>
+<section class="hero" aria-labelledby="heading"><div class="wrap hero-body">
+<div class="hero-text">
+<div class="kicker">WILDFIRE &nbsp; / &nbsp; LOCAL CLIENT</div>
+<h1 id="heading">WildFire<br><strong>Local rebuild</strong></h1>
+<p>Turn your own copy of the original client into an editable Windows project. Load scripts, UI and scenes from disk without mounting or repacking BAG files.</p>
+<div class="actions"><a href="#start" class="play">Quick start ↓</a><a class="jump" href="#preview">View previews <span>↘</span></a></div>
+</div>
+<div class="frame-note"><b></b> Practice arena · In-engine capture</div>
+</div></section>
+<section class="wrap numbers" aria-label="Project baseline">
+<div><strong>50,051</strong><span>Loose assets</span></div>
+<div><strong>7,446</strong><span>Script modules</span></div>
+<div><strong>20,099</strong><span>WAP interface files</span></div>
+<div><strong>0</strong><span>Mounted BAG files</span></div>
+</section>
+<section class="wrap block" id="preview">
+<div class="kicker">01 &nbsp;/&nbsp; PREVIEW</div>
+<div class="row"><h2>Two local previews</h2><a class="textlink" href="../README.en.md">README ↗</a></div>
+<div class="preview-grid">
+<article><a class="shot" href="media/login.jpg"><img loading="lazy" src="media/login.jpg" alt="Login screen"><span>Full size ↗</span></a>
+<div class="row"><h3>Login screen</h3><code>Start.cmd</code></div><p>Inspect the layout, text and buttons without signing in.</p></article>
+<article><a class="shot" href="media/practice.jpg"><img loading="lazy" src="media/practice.jpg" alt="Practice arena"><span>Full size ↗</span></a>
+<div class="row"><h3>Practice arena</h3><code>Practice.cmd</code></div><p>Move with WASD, change altitude with Q / E and turn with the arrow keys. Press R to reset or Esc to exit.</p></article>
+</div>
+</section>
+<section class="wrap block setup" id="start">
+<div><div class="kicker">02 &nbsp;/&nbsp; SETUP</div>
+<h2>Quick start</h2>
+<p>Use Windows 10/11 x64, PowerShell 5.1 and a Direct3D 9 graphics environment with at least 5 GiB of free disk space.</p>
+<p>Place your original <code>client/res</code> and matching private <code>WildFire.RestoreKit.zip</code> beside the repository. Provide both locally. The restore tool can download and verify missing runtime dependencies.</p>
+<a class="textlink" href="../README.en.md">Read the setup guide ↗</a></div>
+<div class="commands">
+<div class="switch"><button class="active" data-pane="cmd" aria-pressed="true">PowerShell</button><button data-pane="ask" aria-pressed="false">AI prompt</button></div>
+<div class="snippet" id="cmd">
+<p>Run at the repository root. Check each result before continuing.</p>
+<pre>.\Import-Kit.cmd -CheckOnly
+.\Import-Kit.cmd
+.\WildFire.RestoreKit\Restore.cmd -Root "..\client\res" -CheckOnly
+.\WildFire.RestoreKit\Restore.cmd -Root "..\client\res"</pre>
+</div>
+<div class="snippet" id="ask" hidden><p>Send to an assistant with local project access.</p><pre>Follow AGENTS.md in NetEase_WildFire_ReBuild. Check and import my local kit, restore the standalone project from my client/res, install missing dependencies, preserve my original files and verify both previews one at a time.</pre></div>
+<div class="copybar"><span role="status" id="notice"></span><button id="copy">Copy commands</button></div>
+</div></section>
+<section class="wrap block" id="scope">
+<div class="kicker">03 &nbsp;/&nbsp; VERIFICATION</div>
+<div class="row"><h2>Validation</h2><a class="textlink" href="verification.md#english">Read the results ↗</a></div>
+<div class="scope-line pass"><b>Verified</b><h3>Standalone preview</h3><p>Login layout, scene and character loading, camera movement and reset. Both previews read files directly.</p></div>
+<div class="scope-line"><b>Open</b><h3>Full combat</h3><p>The isolated original client showed AI damage and equipment purchases. End-to-end combat in the standalone project remains open.</p></div>
+<div class="scope-line"><b>Open</b><h3>Asset coverage</h3><p>The preview matches its baseline. A separate archive audit found 122,838 records with no verified paths.</p></div>
+<div class="scope-line"><b>Open</b><h3>WorldEditor saves</h3><p>Saving and reopening scenes remain unverified. Keep original assets read-only.</p></div>
+</section>
+</main>
+<footer><div class="wrap bar"><a href="#top" class="brand"><img src="mark.svg" alt="" width="39" height="25"> WILDFIRE</a><p>Unofficial research project · Game assets belong to their respective rights holders.</p><a href="index.html">简体中文 ⇄</a></div></footer>
+</body></html>

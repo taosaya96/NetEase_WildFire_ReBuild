@@ -1,0 +1,50 @@
+[
+  {
+    "file": "data/changes.zip",
+    "sha256": "1f2fe46e61b542d96a2907621b0fb42ab5d014e7ced789adcb2f19a4eb47629d"
+  },
+  {
+    "file": "data/environment.json",
+    "sha256": "913e6fc537c889e40af0f72a85022f0b5efb30fd408f64e6d191127e28599260"
+  },
+  {
+    "file": "data/inputs.json",
+    "sha256": "728896be034c278d2198c472ec41410ccbb6ab8c3f18146b8469417b6502ed5c"
+  },
+  {
+    "file": "data/layout.json.gz",
+    "sha256": "1e43f7f9975c4ebcc6cc90da2e0f178fdd0d4c35fe88959fb5ebe06d7a57d8df"
+  },
+  {
+    "file": "data/sources.zip",
+    "sha256": "5ab5151f32edaf916de85c503a621d167fa62aecb1e02ae7a060d8b0e74bfee3"
+  },
+  {
+    "file": "data/verification.json",
+    "sha256": "970c4e9a03ed17e66ac1d42837ed4f89d20728bc643f469367ccd6eda0164601"
+  },
+  {
+    "file": "tools/deploy.py",
+    "sha256": "9bbff4c7e31cdc74bfac0b93520786dc10d60d0b5e027b34e5a7cae852d351dc"
+  },
+  {
+    "file": "tools/native_resources.py",
+    "sha256": "e90e36f85654f97d3a4a8d28a0f2a622544b676a5d0c1dc38b30c51757781b44"
+  },
+  {
+    "file": "tools/project_checks.py",
+    "sha256": "51732f2f214877eb4f1f90817dc1555406f99a52bf729fdd54187cf64e5e354c"
+  },
+  {
+    "file": "tools/rebuild.py",
+    "sha256": "708e6b531a51e2c6c7d597ad0051740df09707c0abc767af0e96b8167810156a"
+  },
+  {
+    "file": "Restore.ps1",
+    "sha256": "b8a126c559d7c72410e9e88e330396d8b6a5dd10def2e19241e932ce39f8477b"
+  },
+  {
+    "file": "Restore.cmd",
+    "sha256": "0043a631dd0561f614db2531de08b16710a0deb80fcc30a3f12bde6c65987884"
+  }
+]

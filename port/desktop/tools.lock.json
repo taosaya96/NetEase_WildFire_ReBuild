@@ -1,0 +1,172 @@
+{
+  "schema": 1,
+  "groups": [
+    {
+      "target": "vc/Contents/VC",
+      "files": 626,
+      "tree_sha256": "06ebe8823b9cb393e4eaf81dfd40d9b47b1b74e2b7418a4130cd3183beb0fd41",
+      "archives": [
+        {
+          "file": "vc/ATL.Headers.vsix",
+          "package": "Microsoft.VisualC.14.16.ATL.Headers",
+          "version": "14.16.27045",
+          "size": 574984,
+          "sha256": "baae22ed4d198d1dbf65cb416199fb4ff87eaf92bd028faaa05d96bb5290bd47",
+          "url": "https://download.visualstudio.microsoft.com/download/pr/bac0afd7-cc9e-4182-8a83-9898fa20e092/baae22ed4d198d1dbf65cb416199fb4ff87eaf92bd028faaa05d96bb5290bd47/Microsoft.VisualC.14.16.ATL.Headers.vsix"
+        },
+        {
+          "file": "vc/ATL.X86.vsix",
+          "package": "Microsoft.VisualC.14.16.ATL.X86",
+          "version": "14.16.27045",
+          "size": 766323,
+          "sha256": "12f9b24301723dfb0dfc37cebc0285f84b88ac5867c1d77d23ee8005580995e4",
+          "url": "https://download.visualstudio.microsoft.com/download/pr/bac0afd7-cc9e-4182-8a83-9898fa20e092/12f9b24301723dfb0dfc37cebc0285f84b88ac5867c1d77d23ee8005580995e4/Microsoft.VisualC.14.16.ATL.X86.vsix"
+        },
+        {
+          "file": "vc/CRT.Headers.vsix",
+          "package": "Microsoft.VisualC.14.16.CRT.Headers",
+          "version": "14.16.27045",
+          "size": 3046129,
+          "sha256": "87bbe41e09a2f83711e72696f49681429327eb7a4b90618c35667a6ba2e2880e",
+          "url": "https://download.visualstudio.microsoft.com/download/pr/bac0afd7-cc9e-4182-8a83-9898fa20e092/87bbe41e09a2f83711e72696f49681429327eb7a4b90618c35667a6ba2e2880e/Microsoft.VisualC.14.16.CRT.Headers.vsix"
+        },
+        {
+          "file": "vc/CRT.x86.Desktop.vsix",
+          "package": "Microsoft.VisualC.14.16.CRT.x86.Desktop",
+          "version": "14.16.27045",
+          "size": 37187320,
+          "sha256": "3d381a29bcc4fd434693b4954fc002a356deb3175f7a610fa2546eca24cd27e5",
+          "url": "https://download.visualstudio.microsoft.com/download/pr/bac0afd7-cc9e-4182-8a83-9898fa20e092/3d381a29bcc4fd434693b4954fc002a356deb3175f7a610fa2546eca24cd27e5/Microsoft.VisualC.14.16.CRT.x86.Desktop.vsix"
+        },
+        {
+          "file": "vc/CRT.x86.Store.vsix",
+          "package": "Microsoft.VisualC.14.16.CRT.x86.Store",
+          "version": "14.16.27045",
+          "size": 8965670,
+          "sha256": "4f7d0af67cc96096bf732835010a9a5b4b47cc807f43ff762e9ff2f827753685",
+          "url": "https://download.visualstudio.microsoft.com/download/pr/bac0afd7-cc9e-4182-8a83-9898fa20e092/4f7d0af67cc96096bf732835010a9a5b4b47cc807f43ff762e9ff2f827753685/Microsoft.VisualC.14.16.CRT.x86.Store.vsix"
+        },
+        {
+          "file": "vc/Tools.HostX64.TargetX64.Resources.vsix",
+          "package": "Microsoft.VisualC.14.16.Tools.HostX64.TargetX64.Resources",
+          "version": "14.16.27054",
+          "size": 210953,
+          "sha256": "f38d14fa017604443cdc4848d69f629ede61c430f2462b0bd887fc55e6659df5",
+          "url": "https://download.visualstudio.microsoft.com/download/pr/19fc1a72-65f6-4a52-b880-318fc7bb317b/f38d14fa017604443cdc4848d69f629ede61c430f2462b0bd887fc55e6659df5/Microsoft.VisualC.14.16.Tools.HostX64.TargetX64.Resources.enu.vsix"
+        },
+        {
+          "file": "vc/Tools.HostX64.TargetX64.vsix",
+          "package": "Microsoft.VisualC.14.16.Tools.HostX64.TargetX64",
+          "version": "14.16.27054",
+          "size": 15999229,
+          "sha256": "b244113fcaaf2ebd1538b744c729d2b653f8750a9c03a45c73797c4f57f3f8c6",
+          "url": "https://download.visualstudio.microsoft.com/download/pr/19fc1a72-65f6-4a52-b880-318fc7bb317b/b244113fcaaf2ebd1538b744c729d2b653f8750a9c03a45c73797c4f57f3f8c6/Microsoft.VisualC.14.16.Tools.HostX64.TargetX64.vsix"
+        },
+        {
+          "file": "vc/Tools.HostX64.TargetX86.Resources.vsix",
+          "package": "Microsoft.VisualC.14.16.Tools.HostX64.TargetX86.Resources",
+          "version": "14.16.27054",
+          "size": 134995,
+          "sha256": "8fead8331bb5778cf5234e3461f6148ed01e953d30095f35a431a3f96fa15643",
+          "url": "https://download.visualstudio.microsoft.com/download/pr/19fc1a72-65f6-4a52-b880-318fc7bb317b/8fead8331bb5778cf5234e3461f6148ed01e953d30095f35a431a3f96fa15643/Microsoft.VisualC.14.16.Tools.HostX64.TargetX86.Resources.enu.vsix"
+        },
+        {
+          "file": "vc/Tools.HostX64.TargetX86.vsix",
+          "package": "Microsoft.VisualC.14.16.Tools.HostX64.TargetX86",
+          "version": "14.16.27054",
+          "size": 11024053,
+          "sha256": "87327c63a3059bd75cec7ba60d56961bfa5d586c44160854d21343b08cc327de",
+          "url": "https://download.visualstudio.microsoft.com/download/pr/19fc1a72-65f6-4a52-b880-318fc7bb317b/87327c63a3059bd75cec7ba60d56961bfa5d586c44160854d21343b08cc327de/Microsoft.VisualC.14.16.Tools.HostX64.TargetX86.vsix"
+        }
+      ],
+      "with_mfc": {
+        "files": 1630,
+        "tree_sha256": "0e16f75bcaa91d059c0dfcfd420fb455f328ab476a4c4d11ab823655a94a4fdd",
+        "archives": [
+          {
+            "file": "vc/Microsoft.VisualC.14.16.MFC.Headers.vsix",
+            "package": "Microsoft.VisualC.14.16.MFC.Headers",
+            "version": "14.16.27045",
+            "size": 2396519,
+            "sha256": "1c39d7c58566f3dc4dae25155b2b96bf12e2656658aaa6dc6649ab7595d34d3a",
+            "url": "https://download.visualstudio.microsoft.com/download/pr/bac0afd7-cc9e-4182-8a83-9898fa20e092/1c39d7c58566f3dc4dae25155b2b96bf12e2656658aaa6dc6649ab7595d34d3a/Microsoft.VisualC.14.16.MFC.Headers.vsix"
+          },
+          {
+            "file": "vc/Microsoft.VisualC.14.16.MFC.X86.vsix",
+            "package": "Microsoft.VisualC.14.16.MFC.X86",
+            "version": "14.16.27045",
+            "size": 59728998,
+            "sha256": "7b82c9fd2aacc25a2595f59841431159a9bee4880b130d3f0b529f5010272b01",
+            "url": "https://download.visualstudio.microsoft.com/download/pr/bac0afd7-cc9e-4182-8a83-9898fa20e092/7b82c9fd2aacc25a2595f59841431159a9bee4880b130d3f0b529f5010272b01/Microsoft.VisualC.14.16.MFC.X86.vsix"
+          }
+        ]
+      }
+    },
+    {
+      "target": "sdk/microsoft.dxsdk.d3dx",
+      "files": 63,
+      "tree_sha256": "dd9687628fcc3f180d1464ea0446759e551b6fa6cd9d9f509b8f7609c53bc069",
+      "archives": [
+        {
+          "file": "sdk/microsoft.dxsdk.d3dx.zip",
+          "package": "Microsoft.DXSDK.D3DX",
+          "version": "9.29.952.8",
+          "size": 9833468,
+          "sha256": "ead0906ae8a26c18a7525da7490127a2110f7c58f18293738283e30e97c6ea4b",
+          "url": "https://api.nuget.org/v3-flatcontainer/microsoft.dxsdk.d3dx/9.29.952.8/microsoft.dxsdk.d3dx.9.29.952.8.nupkg"
+        }
+      ]
+    },
+    {
+      "target": "sdk/microsoft.windows.sdk.cpp.x86",
+      "files": 492,
+      "tree_sha256": "2df03a578bbc60f633ca01e80ab02c5b728fe0dd7124346635e525ea87bb9344",
+      "archives": [
+        {
+          "file": "sdk/microsoft.windows.sdk.cpp.x86.zip",
+          "package": "Microsoft.Windows.SDK.CPP.x86",
+          "version": "10.0.19041.5",
+          "size": 48947037,
+          "sha256": "7d7213f0a675877437c9b1ca4ab4fa8cbff9f999a3f0121d2763c17a9b26bb42",
+          "url": "https://api.nuget.org/v3-flatcontainer/microsoft.windows.sdk.cpp.x86/10.0.19041.5/microsoft.windows.sdk.cpp.x86.10.0.19041.5.nupkg"
+        }
+      ]
+    },
+    {
+      "target": "sdk/microsoft.windows.sdk.cpp",
+      "files": 5713,
+      "tree_sha256": "66efeb85d7cea1f346a575bba7ef77cc21115d2316c9c5761d6f53a2763e4804",
+      "archives": [
+        {
+          "file": "sdk/microsoft.windows.sdk.cpp.zip",
+          "package": "Microsoft.Windows.SDK.CPP",
+          "version": "10.0.19041.5",
+          "size": 100786579,
+          "sha256": "35074cafacc99a47e87c25641f98e0952576487fe29607103f83d61540ad0523",
+          "url": "https://api.nuget.org/v3-flatcontainer/microsoft.windows.sdk.cpp/10.0.19041.5/microsoft.windows.sdk.cpp.10.0.19041.5.nupkg"
+        }
+      ]
+    },
+    {
+      "target": "cmake-tools",
+      "files": 3791,
+      "tree_sha256": "10114df35bd937f068a8419a74039b3d771d2c5cf07b3f51f7fcba811a4a7cb2",
+      "archives": [
+        {
+          "file": "wheels/cmake-3.31.6-py3-none-win_amd64.whl",
+          "package": "cmake",
+          "version": "3.31.6",
+          "size": 36396448,
+          "sha256": "bbaed969cef3c427f4f17591feb28db4ae595e3a4bbd45cb35522cee14df6a32"
+        },
+        {
+          "file": "wheels/ninja-1.11.1.4-py3-none-win_amd64.whl",
+          "package": "ninja",
+          "version": "1.11.1.4",
+          "size": 296461,
+          "sha256": "4617b3c12ff64b611a7d93fd9e378275512bb36eff8babff7c83f5116b4f8d66"
+        }
+      ]
+    }
+  ]
+}

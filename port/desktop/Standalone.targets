@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <!-- MSBuild without Visual C++ integration uses the same private compiler. -->
+  <Target Name="CheckConfiguration">
+    <Error Condition="'$(Configuration)|$(Platform)' != 'Hybrid|Win32'"
+           Text="Select Hybrid|Win32 for WildFire.Client." />
+  </Target>
+  <Target Name="Build" DependsOnTargets="CheckConfiguration">
+    <Exec Command="$(NMakeBuildCommandLine)" />
+  </Target>
+  <Target Name="Rebuild" DependsOnTargets="CheckConfiguration">
+    <Exec Command="$(NMakeReBuildCommandLine)" />
+  </Target>
+  <Target Name="Clean" DependsOnTargets="CheckConfiguration">
+    <Exec Command="$(NMakeCleanCommandLine)" />
+  </Target>
+</Project>

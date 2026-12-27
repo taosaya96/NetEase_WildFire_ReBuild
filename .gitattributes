@@ -1,0 +1,8 @@
+# Preserve frozen source snapshots and hashes across all checkouts.
+* -text
+*.zip binary
+*.gz binary
+*.mp4 binary
+*.jpg binary
+*.png binary
+*.woff2 binary

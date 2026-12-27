@@ -1,0 +1,1 @@
+﻿请执行 WildFire.RestoreKit 文件夹里的 AGENTS.md，自动检查并补齐环境，从我的原版 client/res 恢复独立的 WildFire.Project，验证登录界面和练习场预览，不改原项目、不重新打包 BAG，最后告诉我启动入口和验收结果。

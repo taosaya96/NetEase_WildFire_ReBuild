@@ -1,0 +1,79 @@
+[
+  {
+    "file": "python-3.13.14.zip",
+    "url": "https://www.python.org/ftp/python/3.13.14/python-3.13.14-embed-amd64.zip",
+    "size": 10964839,
+    "sha256": "90b4e5b9898b72d744650524bff92377c367f44bd5fbd09e3148656c080ad907",
+    "role": "python"
+  },
+  {
+    "file": "lzokay-2.1.0-cp310-abi3-win_amd64.whl",
+    "url": "https://files.pythonhosted.org/packages/bc/31/ece630fc0567c2c24802434eb6fb3f507e8a8b3bb6c9450aa751ade99a89/lzokay-2.1.0-cp310-abi3-win_amd64.whl",
+    "size": 107659,
+    "sha256": "928f33f3ff238f9326006a418100a32394847edfb664442e433025f919c4e2f7",
+    "role": "reader"
+  },
+  {
+    "file": "crt.vsix",
+    "url": "https://download.visualstudio.microsoft.com/download/pr/907797e3-ced7-45d5-a213-e451d7243397/c066de074b76c93d0e38a6339447f8c116c32a56b7df19cf02680378779e70b8/Microsoft.VisualC.14.16.CRT.Redist.X86.vsix",
+    "size": 4501044,
+    "sha256": "c066de074b76c93d0e38a6339447f8c116c32a56b7df19cf02680378779e70b8",
+    "role": "crt"
+  },
+  {
+    "file": "six-1.17.0-py2.py3-none-any.whl",
+    "url": "https://files.pythonhosted.org/packages/b7/ce/149a00dd41f10bc29e5921b496af8b574d8413afcd5e30dfa0ed46c2cc5e/six-1.17.0-py2.py3-none-any.whl",
+    "size": 11050,
+    "sha256": "4721f391ed90541fddacab5acf947aa0d3dc7d27b2e1e8eda2be8970586c3274",
+    "role": "dev"
+  },
+  {
+    "file": "click-8.3.1-py3-none-any.whl",
+    "url": "https://files.pythonhosted.org/packages/98/78/01c019cdb5d6498122777c1a43056ebb3ebfeef2076d9d026bfe15583b2b/click-8.3.1-py3-none-any.whl",
+    "size": 108274,
+    "sha256": "981153a64e25f12d547d3426c367a4857371575ee7ad18df2a6183ab0545b2a6",
+    "role": "dev"
+  },
+  {
+    "file": "colorama-0.4.6-py2.py3-none-any.whl",
+    "url": "https://files.pythonhosted.org/packages/d1/d6/3965ed04c63042e047cb6a3e6ed1a63a35087b6a609aa3a15ed8ac56c221/colorama-0.4.6-py2.py3-none-any.whl",
+    "size": 25335,
+    "sha256": "4f1d9991f5acc0ca119f9d443620b77f9d6b33703e51011c16baf57afb285fc6",
+    "role": "dev"
+  },
+  {
+    "file": "spark_parser-1.9.0-py313-none-any.whl",
+    "url": "https://files.pythonhosted.org/packages/1c/3d/074fef587d8c392e4e5d3599670fec88e01ebb5a5ddc1ada05b80f01a921/spark_parser-1.9.0-py313-none-any.whl",
+    "size": 63427,
+    "sha256": "fc2e188601a6c8f7a68e2d7bd97ca377f6dc271a67607ff11e6beef39d0e9d1d",
+    "role": "dev"
+  },
+  {
+    "file": "uncompyle6-3.9.3-py3-none-any.whl",
+    "url": "https://files.pythonhosted.org/packages/62/a1/34986d9989501caf794e05f3d893314e209de9fcf7e49f93ae04c1433a74/uncompyle6-3.9.3-py3-none-any.whl",
+    "size": 358939,
+    "sha256": "c2b059147afb97498b6cc42eb14bd09dea23f513aee957f461d0ab84a02d3c36",
+    "role": "dev"
+  },
+  {
+    "file": "xdis-6.1.7-py313-none-any.whl",
+    "url": "https://files.pythonhosted.org/packages/27/aa/2e2f1651c1f276b4955adc95d57508b8e7cd3c2828522e2e7218b833cfad/xdis-6.1.7-py313-none-any.whl",
+    "size": 197739,
+    "sha256": "9706b8ab4616e89315ec7d070961975fdfbec623cc26a27fd3b57d7d26b75264",
+    "role": "dev"
+  },
+  {
+    "file": "pip-25.3-py3-none-any.whl",
+    "url": "https://files.pythonhosted.org/packages/44/3c/d717024885424591d5376220b5e836c2d5293ce2011523c9de23ff7bf068/pip-25.3-py3-none-any.whl",
+    "size": 1778622,
+    "sha256": "9655943313a94722b7774661c21049070f6bbb0a1516bf02f7c8d5d9201514cd",
+    "role": "dev"
+  },
+  {
+    "file": "MinGit-2.56.1.2-64-bit.zip",
+    "url": "https://github.com/git-for-windows/git/releases/download/v2.56.1.windows.2/MinGit-2.56.1.2-64-bit.zip",
+    "size": 52686313,
+    "sha256": "e9a9cad9be796c049d2bf709aadb728d85615011675b8e0c67548bda66f30d28",
+    "role": "git"
+  }
+]

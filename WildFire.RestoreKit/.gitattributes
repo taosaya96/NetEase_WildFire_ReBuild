@@ -1,0 +1,3 @@
+# Preserve exact bytes across Windows checkouts. The installer verifies file SHA-256.
+* -text
+**/* -text
