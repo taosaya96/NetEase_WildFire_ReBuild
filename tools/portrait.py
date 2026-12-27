@@ -22,6 +22,7 @@ if not __package__:
 
 from port.desktop.scene.packed import assign_string, encode, texture_property
 from tools.d3dx9 import compile_fx
+from tools.armor import ARMOR, ARMOR_FX, BODY, PROBE, environment
 
 VISUAL = "x9actors/0003/body.visual"
 CAMERA = "scripts/common/x9_scene_view.py"
@@ -67,7 +68,7 @@ def fields(node, key):
     return [v for k, _, v in node["children"] if k == key]
 
 
-def bind_materials(data, masks):
+def bind_materials(data, masks, *, hdr=False):
     tree = read_visual(data)
     require(encode(tree) == data, "Visual did not round-trip")
     nodes = [tree]
@@ -84,7 +85,16 @@ def bind_materials(data, masks):
         require(key in masks, "Unknown normal map")
         # The X9 mask is read as RGB by our effect through OSE's editable slot.
         mat["children"].append(texture_property("specularMap", masks[key]))
-        assign_string(mat, "fx", EFFECT)
+        # The separate plate is all metal. The opposite shoulder, rivets
+        # and breastplate are in the body atlas with a per-texel metal mask.
+        metal_part = {ARMOR + "_n.dds": ARMOR, BODY + "_n.dds": BODY}.get(key)
+        if metal_part:
+            diffuse, = [p for p in props if p["own"] == b"diffuseMap"]
+            require(fields(diffuse, "Texture") == [(metal_part + "_d.dds").encode()]
+                    and masks[key] == metal_part + "_f.dds", "Inconsistent armor maps")
+            if hdr:
+                mat["children"].append(texture_property("armorEnvironment", PROBE))
+        assign_string(mat, "fx", ARMOR_FX if metal_part else EFFECT)
         seen.add(key)
     require(nodes and seen == set(masks), "Incomplete character materials")
     return encode(tree), len(nodes)
@@ -141,7 +151,7 @@ def launcher(text):
             (Test-Path -LiteralPath $vars['WF_X9_LAYOUT_BMP'])) { break }""")
 
 
-def prepare(project, work, capture):
+def prepare(project, work, capture, root=None):
     manifest = ROOT / "WildFire.RestoreKit/data/layout.json.gz"
     rows = json.loads(gzip.decompress(manifest.read_bytes()))["files"]
     checks = {name: digest for name, size, digest, *_ in rows}
@@ -172,7 +182,15 @@ def prepare(project, work, capture):
         require(read("res/" + normal)[84:88] in (b"ATI2", b"BC5U"), "Expected BC5 normals")
         require(read("res/" + mask).startswith(b"DDS "), "Missing material mask")
         masks[normal] = mask
-    visual, count = bind_materials(read("res/" + VISUAL), masks)
+    for part in (ARMOR, BODY):
+        require(part + "_n.dds" in masks, "Unexpected armor profile")
+        read("res/" + part + "_d.dds")
+    probe = environment(project, work, root)
+    if probe:
+        put(PROBE, probe)
+    print("Shoulder armor: " + (PROBE if probe else "approximate sky (use --root for the original HDR map)"),
+          flush=True)
+    visual, count = bind_materials(read("res/" + VISUAL), masks, hdr=bool(probe))
     put(VISUAL, visual)
     put(CAMERA, camera_script(read("res/" + CAMERA).decode("utf8"), capture).encode())
     shader = Path(__file__).with_suffix(".fx").read_bytes()
@@ -181,12 +199,17 @@ def prepare(project, work, capture):
                if k.startswith("res/shaders/std_effects/") and k.endswith(".fxh")
                and k.count("/") == 3}
     compile_fx(headers, shader, effect.with_suffix(".1.fxo"))
+    headers["wf_armor.fxh"] = Path(__file__).with_name("armor.fxh").read_bytes()
+    armor_shader = b"#define WF_ARMOR 1\n#define WF_ARMOR_HDR %d\n" % int(bool(probe)) + shader
+    armor = put(ARMOR_FX, armor_shader)
+    compile_fx(headers, armor_shader, armor.with_suffix(".1.fxo"))
     script = launcher(read("Start.ps1").decode("utf-8-sig"))
     (work / "Run.ps1").write_bytes(script.encode("utf-8-sig"))
     print(f"Portrait overlay ready. {count} skin groups, {len(masks)} material masks.", flush=True)
+    return bool(probe)
 
 
-def launch(project, check):
+def launch(project, check, root=None):
     require(os.name == "nt", "Windows is required to launch the preview")
     powershell = Path(os.environ["SystemRoot"]) / "System32/WindowsPowerShell/v1.0/powershell.exe"
     subprocess.run([powershell, "-NoProfile", "-Command",
@@ -197,7 +220,7 @@ def launch(project, check):
     with tempfile.TemporaryDirectory(prefix="wf-portrait-") as directory:
         work = Path(directory)
         require(";" not in str(work) and ";" not in str(project), "Unexpected ';' in path")
-        prepare(project, work, capture)
+        hdr = prepare(project, work, capture, root)
         env = dict(os.environ, PORTRAIT_BASE=str(project), PORTRAIT_LAYER=str(work / "res"))
         args = [powershell, "-NoProfile", "-ExecutionPolicy", "Bypass",
                 "-File", work / "Run.ps1", "-Practice"]
@@ -212,6 +235,11 @@ def launch(project, check):
                 "Practice validation failed")
         log = (out / "x9-client.log").read_text("utf8", errors="replace")
         require("wf_portrait.1.fxo" in log, "Character effect was not observed")
+        require("wf_armor.1.fxo" in log, "Shoulder effect was not observed")
+        if hdr:
+            require(any("readFile" in line and PROBE in line.replace("\\", "/").lower()
+                        for line in log.splitlines()), "The character cubemap was not loaded")
+            print("Verified shoulder reflection with the original HDR environment.")
         screenshot, = out.glob(capture + "_*.png")
         dest = project / "logs" / screenshot.name
         screenshot.rename(dest)
@@ -222,13 +250,14 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--project", type=Path, help="Existing standalone WildFire.Project")
     parser.add_argument("--check", action="store_true", help="Run hidden and save a PNG in logs")
+    parser.add_argument("--root", type=Path, help="Original client/res or its project root for the practice HDR map")
     args = parser.parse_args()
     project = args.project or next((p / "WildFire.Project" for p in (ROOT, ROOT.parent)
                                    if (p / "WildFire.Project/Start.ps1").is_file()), None)
     if not project:
         parser.error("Restore WildFire.Project first or specify --project")
     try:
-        launch(project.resolve(strict=True), args.check)
+        launch(project.resolve(strict=True), args.check, args.root)
     except (ValueError, OSError, subprocess.CalledProcessError) as error:
         parser.error(str(error))
 

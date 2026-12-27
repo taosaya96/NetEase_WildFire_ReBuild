@@ -49,7 +49,7 @@ Run each command from the repository root in PowerShell. Check that each step su
 - **Custom paths** — Add `-Kit "D:\Archive\WildFire.RestoreKit.zip"` to the first two commands if the restore kit is elsewhere. Set `-Root` to your original game directory.
 - **Dependencies** — The importer checks SHA-256 digests for the overlay and dependency archives. Deployment can download and verify missing runtime dependencies. Use `-Offline` to disable downloads or `-NoLaunch` to restore and verify files without opening the client.
 - **Preview** — Open `WildFire.Project\Start.cmd` or `WildFire.Project\Practice.cmd`. Run one client at a time. Look for reports under `WildFire.Project\logs`.
-- **Reproduce the portrait** — After restoring the project, open `Portrait.cmd` at the repository root. It loads the original model and textures with temporary character lighting and a new camera. Requires Python 3.11+ and the system DirectX 9 runtime. `Practice.cmd` keeps its original appearance. See [portrait mode](docs/portrait.md#english).
+- **Reproduce the portrait** — After restoring the project, open `Portrait.cmd` at the repository root. It loads the original model and textures with temporary character lighting, armor reflections and a close-up camera. Requires Python 3.11+ and the system DirectX 9 runtime. `Practice.cmd` keeps its original appearance. See [portrait mode](docs/portrait.md#english).
 - **Build from source** — This requires the full research tree, engine sources and build tooling. See [source build instructions in Chinese](WildFire.RestoreKit/README.md#从源码重新编译) for `-FromSource`. Default deployment uses the matching local prebuilt client.
 
 ### One prompt for a local AI assistant

@@ -3,6 +3,9 @@
 #include "normalmap_specmap.fxh"
 #include "skinned_effect_include.fxh"
 #include "normalmap_2_0.fxh"
+#ifdef WF_ARMOR
+#include "wf_armor.fxh"
+#endif
 
 float4 portrait(OutputNormalMap i, uniform bool alphaTest) : COLOR0
 {
@@ -38,7 +41,12 @@ float4 portrait(OutputNormalMap i, uniform bool alphaTest) : COLOR0
     color += f0 * spec * (.13 + .76 * mask.r) * saturate(nl);
     float rim = pow(1.0 - nv, 3) * saturate(.34 - .68*n.x + .38*n.y);
     color += rim * float3(.025,.045,.072) * (.55 + mask.r);
-    return float4(sqrt(saturate(color)), base.a);
+    float3 result = sqrt(saturate(color));
+#ifdef WF_ARMOR
+    // Use original G coverage. Skin, fabric and hair keep the portrait response.
+    result = lerp(result, armorLighting(base.rgb, mask, n, v), metal);
+#endif
+    return float4(result, base.a);
 }
 
 PixelShader portraitPS[] = {
