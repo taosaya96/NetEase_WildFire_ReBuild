@@ -4,7 +4,7 @@
 
 Turn a compatible copy of the original *WildFire* (无尽战区) client into a standalone Windows project. Scripts, UI files and scenes live in ordinary directories. Edit a script, close the preview and launch it again to see the change. The client runs without mounting or repacking BAG archives.
 
-**[Quick start](#quick-start)**　·　[Project layout (中文)](port/desktop/project/README.md)　·　[Deployment guide (中文)](WildFire.RestoreKit/README.md)　·　[Validation notes](docs/verification.md#english)
+**[Quick start](#quick-start)**　·　[X9 toolchain](#netease-x9-toolchain-status)　·　[Project layout (中文)](port/desktop/project/README.md)　·　[Deployment guide (中文)](WildFire.RestoreKit/README.md)　·　[Validation notes](docs/verification.md#english)
 
 | Login screen · `Start.cmd` | Su Luo close-up · [`Portrait.cmd`](Portrait.cmd) |
 | --- | --- |
@@ -58,6 +58,33 @@ Run each command from the repository root in PowerShell. Check that each step su
 | Runtime | Both [preview reports](WildFire.RestoreKit/data/verification.json) show `passed=true`, `loose=true` and `mountedBag=false`. |
 | Original assets | The first import uses 26 archives. A separate review of all 76 original archives found 122,838 records without a verified path. |
 | Combat and editing | The isolated original client showed AI damage and equipment purchases. In a second run, [both logs](docs/verification.md#english) agreed on 15 positive hits totaling 1,409 damage. The standalone project supports preview only. WorldEditor save and reload compatibility remains unverified. |
+
+## NetEase X9 toolchain status
+
+**Three original build and publishing workflows cannot be reproduced with the current inputs. Eight more areas have partial support or still need validation.** These are gaps in this project as of 27 December 2026. The list includes BigWorld and Havok dependencies. The standalone preview runs from loose files and requires neither BAG repacking nor WorldEditor.
+
+### Original workflows blocked by missing inputs
+
+| Component | What works | Missing inputs or next check |
+| --- | --- | --- |
+| [X9 client build](port/desktop/VERIFICATION.md) | The local client builds on BigWorld 14.4.1. | The NetEase X9 C++ branch matching the shipped `wf.exe` is missing, so the original build cannot be reproduced. |
+| [X9 script compiler](port/recover_scripts.py) | Recovered scripts compile with standard CPython 2.7. | The original `.o` build process is unavailable. Top-level bytecode lengths differ in 110 modules. Their behavior needs comparison. |
+| [BAG publishing and indexing](docs/verification.md#english) | We checked 144,809 records across 76 archives. | The full path index and release process are missing. 122,838 records lack verified paths. Three records failed checksum validation and were preserved raw, including one with an unknown path. |
+
+### Partial implementations and open checks
+
+| Component | What works | Missing inputs or next check |
+| --- | --- | --- |
+| [Asset compilation](port/desktop/README.md) | A BigWorld WorldEditor executable is available. | The editor failed to start the asset compiler. This build lacks `jit_compiler.exe` and needs matching conversion rules. |
+| [WorldEditor scene editing](port/desktop/worldeditor.py) | The practice `.chunk` and `.cdata` files can be staged separately. | Entering edit mode is unconfirmed. Edit a copy, save and reopen it, then compare terrain and entity data. |
+| [Model and rig export](port/desktop/actors/overlay.py) | The preview reads `.model`, `.visual` and `.primitives` to assemble Su Luo and his weapons. | Re-export from editable art sources still needs to be reproduced. Check skin weights, attachment points and material bindings. |
+| [HKX and behavior graphs](port/desktop/scripts/Behavior.py) | The desktop preview samples the original HKX for Su Luo’s idle animation. | Full Havok Behavior integration is missing. Combat transitions, blending and event timing need comparison. |
+| [Navigation and collision](port/desktop/scripts/Navigation.py) | Static navigation meshes load and arena ray tests pass. | Reproduce mesh and collision data generation, then verify obstacle avoidance, path smoothing and collision filters. |
+| [Shaders and light baking](port/desktop/scene/README.md) | The preview adapts existing lightmaps and provides a portrait shader. | X9 shader stages cannot be loaded directly as BigWorld FXO files. Material compilation, light baking and rendered output still need comparison. |
+| [Particle effects](port/desktop/scene/particles.py) | The arena preview supports 24 of 29 particle layers. | Five layers need support for `ModelEffect` or blend modes 9 and 10, followed by a visual comparison. |
+| [UI layout and WAP animation](port/desktop/ui/README.md) | The client reads UI templates and draws WAP frames. | The full path from editable layouts to published assets is missing. Frame timing, per-pixel masks and text effects need further work. |
+
+Login SDKs, updates and telemetry are deliberately disabled in the [offline profile](port/desktop/offline_services.md). Local preview tests do not cover those services.
 
 ## Code map
 

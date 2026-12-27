@@ -4,7 +4,7 @@
 
 将自己持有的《无尽战区》客户端资源整理成一个独立的 Windows 工程。脚本、界面与场景按目录存放。修改脚本、退出并重新打开预览即可查看效果，运行时不挂载 BAG，也无需重新封包。
 
-**[快速开始](#快速开始)**　·　[工程目录](port/desktop/project/README.md)　·　[部署手册](WildFire.RestoreKit/README.md)　·　[验收记录](docs/verification.md)
+**[快速开始](#快速开始)**　·　[X9 工具链](#网易-x9-工具链还原清单)　·　[工程目录](port/desktop/project/README.md)　·　[部署手册](WildFire.RestoreKit/README.md)　·　[验收记录](docs/verification.md)
 
 | 登录界面 · `Start.cmd` | 苏洛近景 · [`Portrait.cmd`](Portrait.cmd) |
 | --- | --- |
@@ -58,6 +58,33 @@ cd NetEase_WildFire_ReBuild
 | 运行时 | 登录和练习场两份[预览报告](WildFire.RestoreKit/data/verification.json)均为 `passed=true`、`loose=true`、`mountedBag=false`。 |
 | 原版资源 | 预览首次导入使用 26 个包。另对 76 个原包做的完整索引核对中，仍有 122,838 条记录未验证原路径。 |
 | 战斗与编辑 | 原版隔离客户端已测到 AI 伤害和装备购买。第二局[两端日志](docs/verification.md#战斗验收)逐笔对上 15 次正伤害，共 1,409 点。独立工程仅提供预览。WorldEditor 保存和重开场景仍待验证。 |
+
+## 网易 X9 工具链还原清单
+
+**3 项原版构建与发布流程缺少关键输入，8 项已有部分适配或待验收。** 清单按本工程截至 2026 年 12 月 27 日的证据整理，涵盖 X9 及配套的 BigWorld、Havok 组件。独立预览直接读取松散资源，无需重新打包 BAG 或启动 WorldEditor。
+
+### 当前材料不足，无法复现原版流程
+
+| 环节 | 已具备的能力 | 还缺什么或如何验收 |
+| --- | --- | --- |
+| [X9 客户端构建](port/desktop/VERIFICATION.md) | 已用 BigWorld 14.4.1 构建本地客户端。 | 缺少与发行版 `wf.exe` 对应的网易 X9 C++ 分支，无法按原工程配置重新构建。 |
+| [X9 脚本编译与发布](port/recover_scripts.py) | 恢复的脚本可用标准 CPython 2.7 编译。 | 缺少原版 `.o` 生成流程。110 个模块的顶层字节码长度不同，仍需核对行为。 |
+| [BAG 资源发布与索引](docs/verification.md) | 已核对 76 个包的 144,809 条记录。 | 缺少完整路径表及原发布流程。122,838 条记录无可信路径。3 条校验失败的记录已原样保留，其中 1 条也缺路径。 |
+
+### 已有部分适配，仍待还原或验收
+
+| 环节 | 已具备的能力 | 还缺什么或如何验收 |
+| --- | --- | --- |
+| [资源编译流水线](port/desktop/README.md) | 已有 BigWorld 版 WorldEditor 可执行文件。 | 当前工具目录缺少 `jit_compiler.exe`，编辑器启动资源编译子进程失败。需补齐匹配的编译器与转换规则。 |
+| [WorldEditor 场景编辑](port/desktop/worldeditor.py) | 能在隔离目录准备练习场的 `.chunk` 和 `.cdata`。 | 尚未确认能进入编辑状态。需用副本验证修改、保存、重开后地形和实体数据一致。 |
+| [模型与骨骼导出](port/desktop/actors/overlay.py) | 能读取 `.model`、`.visual` 和 `.primitives`，组装苏洛及武器。 | 还缺从美术源工程重新导出的流程，需核对骨骼权重、挂点和材质绑定。 |
+| [HKX 动画与行为图](port/desktop/scripts/Behavior.py) | 桌面预览已用原始 HKX 采样生成苏洛待机动画。 | 尚未接入完整 Havok Behavior 运行时。需对照战斗动作切换、混合和事件时序。 |
+| [寻路与碰撞数据](port/desktop/scripts/Navigation.py) | 能读取静态导航网格，练习场射线检测通过。 | 待复现导航网格与碰撞数据生成流程，验证动态避障、路径平滑和碰撞过滤。 |
+| [着色器与光照烘焙](port/desktop/scene/README.md) | 已有场景光照图适配和角色近景着色器。 | X9 着色器不能直接用作 BigWorld FXO。待复现材质编译和光照烘焙流程，并对照原版画面。 |
+| [粒子特效](port/desktop/scene/particles.py) | 练习场 29 个粒子层中已适配 24 个。 | 其余 5 层涉及 `ModelEffect` 或混合模式 9、10，需补齐渲染支持并与原效果对照。 |
+| [UI 布局与 WAP 动画](port/desktop/ui/README.md) | 能读取界面模板并绘制 WAP 动画帧。 | 尚未复现从可编辑布局到发布资源的完整流程。动画时基、逐像素遮罩和文字特效仍待校准。 |
+
+[离线模式](port/desktop/offline_services.md)主动关闭了原版登录 SDK、自动更新和外部上报。这些服务不计入上述工具链清单。
 
 ## 源码导航
 
