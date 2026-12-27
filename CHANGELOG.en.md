@@ -4,6 +4,7 @@
 
 ## Unreleased
 
+- **Resource paths across 76 archives**　Published 144,809 index entries across 76 archives. This pass located 62,729 additional paths, leaving 3,411 unmapped records. Listed 323 missing external paths across 27 map archives. This static audit leaves the preview kit unchanged. [`386aaa7`](https://github.com/taosaya96/NetEase_WildFire_ReBuild/commit/386aaa79f371f59f234f87136c663f8e02aff017)
 - **Su Luo’s armor reflections**　Fixed washed-out shoulder plates and rivets in Portrait.cmd. The standalone preview now uses the original metal masks and the practice arena’s HDR cubemap. Verified in the native client. The preview reports when it uses approximate lighting. Practice.cmd stays unchanged. [`37d8e57`](https://github.com/taosaya96/NetEase_WildFire_ReBuild/commit/37d8e571f339bfef14128be5237c5d49c2ccd79f)
 
 ## v0.1.0 · Local preview · 2026-12-27
