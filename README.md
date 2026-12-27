@@ -15,7 +15,7 @@
 
 ## 快速开始
 
-只读代码或看效果时，克隆仓库即可。双击 [docs/index.html](docs/index.html) 可离线查看中英文介绍页。读者可通过顶部的 **English** 切换语言。
+克隆后即可浏览代码和预览截图。双击 [docs/index.html](docs/index.html) 可离线查看中英文介绍页。读者可通过顶部的 **English** 切换语言。
 
 ```powershell
 git clone https://github.com/taosaya96/NetEase_WildFire_ReBuild.git
@@ -56,7 +56,7 @@ cd NetEase_WildFire_ReBuild
 | 独立工程 | [基线](WildFire.RestoreKit/data/inputs.json)中的 50,063 个文件通过校验，其中有 50,051 份松散资源、7,446 个脚本模块、20,099 个 WAP 界面文件。 |
 | 运行时 | 登录和练习场两份[预览报告](WildFire.RestoreKit/data/verification.json)均为 `passed=true`、`loose=true`、`mountedBag=false`。 |
 | 原版资源 | 预览首次导入使用 26 个包。另对 76 个原包做的完整索引核对中，仍有 122,838 条记录未验证原路径。 |
-| 战斗与编辑 | 原版隔离客户端已实测 AI 伤害和购买装备。独立工程仍只提供预览。尚未验证 WorldEditor 保存并重开场景的兼容性。 |
+| 战斗与编辑 | 原版隔离客户端已测到 AI 伤害和装备购买。第二局[两端日志](docs/verification.md#战斗验收)逐笔对上 15 次正伤害，共 1,409 点。独立工程仅提供预览。WorldEditor 保存和重开场景仍待验证。 |
 
 ## 源码导航
 
@@ -65,6 +65,7 @@ cd NetEase_WildFire_ReBuild
 | [port/desktop](port/desktop/) | 原生客户端适配、场景、角色、界面及相关测试 |
 | [port/recover_scripts.py](port/recover_scripts.py) | 实体脚本恢复与静态编译验证 |
 | [WildFire.RestoreKit/tools](WildFire.RestoreKit/tools/) | 本地资源导入、输出校验和源码重建 |
+| [tools](tools/) | 校验仓库、已导出的资源和本地练习场日志 |
 | [CONTRIBUTING.md](CONTRIBUTING.md) | 开发环境、源码快照和测试依赖 |
 
 用 Python 3.11 或更高版本运行 `python -B tools/check_repo.py`，无需游戏包即可校验源码快照、清单与双语首页。`port/` 提供展开的源码，源码构建入口使用受摘要保护的 `WildFire.RestoreKit/data/sources.zip`。

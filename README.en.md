@@ -56,7 +56,7 @@ Run each command from the repository root in PowerShell. Check that each step su
 | Standalone project | All 50,063 files in the [baseline](WildFire.RestoreKit/data/inputs.json) matched. It includes 50,051 loose assets, 7,446 script modules and 20,099 WAP interface files. |
 | Runtime | Both [preview reports](WildFire.RestoreKit/data/verification.json) show `passed=true`, `loose=true` and `mountedBag=false`. |
 | Original assets | The first import uses 26 archives. A separate review of all 76 original archives found 122,838 records without a verified path. |
-| Combat and editing | AI damage and equipment purchases were observed in an isolated original client. The standalone project supports preview only. WorldEditor save and reload compatibility remains unverified. |
+| Combat and editing | The isolated original client showed AI damage and equipment purchases. In a second run, [both logs](docs/verification.md#english) agreed on 15 positive hits totaling 1,409 damage. The standalone project supports preview only. WorldEditor save and reload compatibility remains unverified. |
 
 ## Code map
 
@@ -65,6 +65,7 @@ Run each command from the repository root in PowerShell. Check that each step su
 | [port/desktop](port/desktop/) | Native client adapters, scenes, characters, UI and tests |
 | [port/recover_scripts.py](port/recover_scripts.py) | Entity script recovery and static compilation checks |
 | [WildFire.RestoreKit/tools](WildFire.RestoreKit/tools/) | Local import, output verification and source builds |
+| [tools](tools/) | Check the repository, existing exports and local practice logs |
 | [CONTRIBUTING.md](CONTRIBUTING.md) | Development setup, source snapshots and test prerequisites in Chinese |
 
 Run `python -B tools/check_repo.py` with Python 3.11 or newer to validate the source snapshot, manifests and bilingual pages without game files. The expanded code lives under `port/`. The source build reads the checksum-locked `WildFire.RestoreKit/data/sources.zip` snapshot.
